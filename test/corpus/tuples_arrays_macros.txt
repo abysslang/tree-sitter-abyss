@@ -1,0 +1,408 @@
+==================
+Tuples, contextual dots, and destructuring
+==================
+
+Pair :: struct(i32, Str)
+
+swap :: fn(t (T: type, U: type)) (U, T) {
+    .(t.1, t.0)
+}
+
+nested_index :: fn(v ((i32, i32), i32)) i32 {
+    v.0.1
+}
+
+array_len :: fn(items [N: u64]T: type) u64 { N }
+
+choose :: fn(comptime_flag bool) if comptime_flag i32 else bool {
+    if comptime_flag 1 else true
+}
+
+main :: fn() {
+    raw := `multiline
+string`
+    m1 := #"10 + 20"
+    m2 := #`macro code`
+    m3 := #(1 + 2)
+    m4 := ##gen_expr()
+
+    arr := .[1, 2, 3]
+    fixed: [3]i32 = .[10, 20, 30]
+    slice: []i32 = arr
+    item := arr[1]
+
+    refs := [2]&i32.[ &a, &b ]
+    varied := [2]i32 | bool.[ true, 23 ]
+    spliced := [1]#"Mode".[ .hot ]
+    computed := [1]cmpt Mode.[ .cold ]
+
+    tup := .(1, 2.5, "hi")
+    p := Person.{ name: "ada", mode: .hot, tags: .[ .cold ] }
+    .(a, b) := swap(tup)
+    .(a, b) = .(b, a)
+    [2]&i32.[ r0, r1 ] := refs
+    .{ name } := p
+    for .(k, v) in entries {
+        use(k, v)
+    }
+}
+
+---
+
+(source_file
+  (binding_declaration
+    (identifier)
+    (nominal_tuple
+      (identifier)
+      (identifier)))
+  (binding_declaration
+    (identifier)
+    (function_expression
+      (parameter_list
+        (parameter
+          (identifier)
+          (tuple_type
+            (type_pattern
+              (identifier)
+              (identifier))
+            (type_pattern
+              (identifier)
+              (identifier)))))
+      (tuple_type
+        (identifier)
+        (identifier))
+      (block
+        (expression_statement
+          (tuple_initializer
+            (field_expression
+              (identifier)
+              (tuple_index))
+            (field_expression
+              (identifier)
+              (tuple_index)))))))
+  (binding_declaration
+    (identifier)
+    (function_expression
+      (parameter_list
+        (parameter
+          (identifier)
+          (tuple_type
+            (tuple_type
+              (identifier)
+              (identifier))
+            (identifier))))
+      (identifier)
+      (block
+        (expression_statement
+          (field_expression
+            (identifier)
+            (tuple_index))))))
+  (binding_declaration
+    (identifier)
+    (function_expression
+      (parameter_list
+        (parameter
+          (identifier)
+          (array_type
+            (type_pattern
+              (identifier)
+              (identifier))
+            (type_pattern
+              (identifier)
+              (identifier)))))
+      (identifier)
+      (block
+        (expression_statement
+          (identifier)))))
+  (binding_declaration
+    (identifier)
+    (function_expression
+      (parameter_list
+        (parameter
+          (identifier)
+          (identifier)))
+      (if_expression
+        (identifier)
+        (identifier)
+        (identifier))
+      (block
+        (expression_statement
+          (if_expression
+            (identifier)
+            (literal
+              (number))
+            (literal
+              (boolean)))))))
+  (binding_declaration
+    (identifier)
+    (function_expression
+      (parameter_list)
+      (block
+        (variable_declaration
+          (identifier)
+          (literal
+            (raw_string)))
+        (variable_declaration
+          (identifier)
+          (splice_expression
+            (splice_level)
+            (literal
+              (string))))
+        (variable_declaration
+          (identifier)
+          (splice_expression
+            (splice_level)
+            (literal
+              (raw_string))))
+        (variable_declaration
+          (identifier)
+          (splice_expression
+            (splice_level)
+            (parenthesized_expression
+              (binary_expression
+                (literal
+                  (number))
+                (literal
+                  (number))))))
+        (variable_declaration
+          (identifier)
+          (splice_expression
+            (splice_level)
+            (call_expression
+              (identifier)
+              (argument_list))))
+        (variable_declaration
+          (identifier)
+          (array_initializer
+            (literal
+              (number))
+            (literal
+              (number))
+            (literal
+              (number))))
+        (variable_declaration
+          (identifier)
+          (array_type
+            (literal
+              (number))
+            (identifier))
+          (array_initializer
+            (literal
+              (number))
+            (literal
+              (number))
+            (literal
+              (number))))
+        (variable_declaration
+          (identifier)
+          (array_type
+            (identifier))
+          (identifier))
+        (variable_declaration
+          (identifier)
+          (index_expression
+            (identifier)
+            (literal
+              (number))))
+        (variable_declaration
+          (identifier)
+          (typed_literal
+            (array_type
+              (literal
+                (number))
+              (pointer_type
+                (identifier)))
+            (unary_expression
+              (identifier))
+            (unary_expression
+              (identifier))))
+        (variable_declaration
+          (identifier)
+          (typed_literal
+            (array_type
+              (literal
+                (number))
+              (union_type
+                (identifier)
+                (identifier)))
+            (literal
+              (boolean))
+            (literal
+              (number))))
+        (variable_declaration
+          (identifier)
+          (typed_literal
+            (array_type
+              (literal
+                (number))
+              (splice_expression
+                (splice_level)
+                (string)))
+            (contextual_member
+              (identifier))))
+        (variable_declaration
+          (identifier)
+          (typed_literal
+            (array_type
+              (literal
+                (number))
+              (comptime_expression
+                (identifier)))
+            (contextual_member
+              (identifier))))
+        (variable_declaration
+          (identifier)
+          (tuple_initializer
+            (literal
+              (number))
+            (literal
+              (number))
+            (literal
+              (string))))
+        (variable_declaration
+          (identifier)
+          (typed_literal
+            (identifier)
+            (field_initializer
+              (identifier)
+              (literal
+                (string)))
+            (field_initializer
+              (identifier)
+              (contextual_member
+                (identifier)))
+            (field_initializer
+              (identifier)
+              (array_initializer
+                (contextual_member
+                  (identifier))))))
+        (variable_declaration
+          (tuple_initializer
+            (identifier)
+            (identifier))
+          (call_expression
+            (identifier)
+            (argument_list
+              (identifier))))
+        (expression_statement
+          (assignment_expression
+            (tuple_initializer
+              (identifier)
+              (identifier))
+            (tuple_initializer
+              (identifier)
+              (identifier))))
+        (variable_declaration
+          (typed_literal
+            (array_type
+              (literal
+                (number))
+              (pointer_type
+                (identifier)))
+            (identifier)
+            (identifier))
+          (identifier))
+        (variable_declaration
+          (struct_initializer
+            (identifier))
+          (identifier))
+        (expression_statement
+          (for_expression
+            (tuple_initializer
+              (identifier)
+              (identifier))
+            (identifier)
+            (block
+              (expression_statement
+                (call_expression
+                  (identifier)
+                  (argument_list
+                    (identifier)
+                    (identifier)))))))))))
+
+==================
+Same-line array type vs index expression
+==================
+
+check :: fn(first, second i32) {
+    expect(first == 6 and second == 9)
+    [2]&i32.[ a, b ] := .[ &first, &second ]
+    a_ptr := *a
+    b_ptr := *b
+}
+
+---
+
+(source_file
+  (binding_declaration
+    (identifier)
+    (function_expression
+      (parameter_list
+        (parameter_group
+          (identifier)
+          (identifier)
+          (identifier)))
+      (block
+        (expression_statement
+          (call_expression
+            (identifier)
+            (argument_list
+              (binary_expression
+                (binary_expression
+                  (identifier)
+                  (literal
+                    (number)))
+                (binary_expression
+                  (identifier)
+                  (literal
+                    (number)))))))
+        (variable_declaration
+          (typed_literal
+            (array_type
+              (literal
+                (number))
+              (pointer_type
+                (identifier)))
+            (identifier)
+            (identifier))
+          (array_initializer
+            (unary_expression
+              (identifier))
+            (unary_expression
+              (identifier))))
+        (variable_declaration
+          (identifier)
+          (unary_expression
+            (identifier)))
+        (variable_declaration
+          (identifier)
+          (unary_expression
+            (identifier)))))))
+
+==================
+Comptime type splice in signature
+==================
+
+iter :: fn(source &T: type) #`@typeof(#iter_expr)` { #iter_expr }
+
+---
+
+(source_file
+  (binding_declaration
+    (identifier)
+    (function_expression
+      (parameter_list
+        (parameter
+          (identifier)
+          (pointer_type
+            (type_pattern
+              (identifier)
+              (identifier)))))
+      (splice_expression
+        (splice_level)
+        (raw_string))
+      (block
+        (expression_statement
+          (splice_expression
+            (splice_level)
+            (identifier)))))))
