@@ -2,8 +2,6 @@
   "name": "tree-sitter-abyss",
   "version": "0.1.0",
   "description": "Abyss grammar for tree-sitter",
-  "main": "bindings/node",
-  "types": "bindings/node",
   "keywords": [
     "parser",
     "lexer",
@@ -12,9 +10,7 @@
   ],
   "files": [
     "grammar.js",
-    "binding.gyp",
-    "prebuilds/**",
-    "bindings/node/*",
+    "bindings/c/*",
     "queries/*",
     "src/**"
   ],
@@ -24,27 +20,9 @@
     "url": "https://github.com/jhosein58/tree-sitter-abyss.git"
   },
   "license": "MIT",
-  "dependencies": {
-    "node-addon-api": "^7.1.0",
-    "node-gyp-build": "^4.8.0"
-  },
-  "peerDependencies": {
-    "tree-sitter": "^0.21.0"
-  },
-  "peerDependenciesMeta": {
-    "tree_sitter": {
-      "optional": true
-    }
-  },
-  "devDependencies": {
-    "tree-sitter-cli": "^0.22.6",
-    "prebuildify": "^6.0.0"
-  },
   "scripts": {
     "build": "tree-sitter generate",
-    "test": "tree-sitter test",
-    "install": "node-gyp-build",
-    "prebuildify": "prebuildify --napi --strip"
+    "test": "tree-sitter test"
   },
   "tree-sitter": [
     {
