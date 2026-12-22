@@ -333,6 +333,19 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "block"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_non_block_expression"
+        }
+      ]
+    },
+    "_non_block_expression": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
           "name": "assignment_expression"
         },
         {
@@ -442,10 +455,6 @@
         {
           "type": "SYMBOL",
           "name": "parenthesized_expression"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "block"
         },
         {
           "type": "SYMBOL",
@@ -2804,7 +2813,7 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "_expression"
+                      "name": "_non_block_expression"
                     },
                     {
                       "type": "CHOICE",
@@ -3595,14 +3604,18 @@
     ],
     [
       "_pattern",
-      "_expression"
+      "_non_block_expression"
+    ],
+    [
+      "_non_block_expression",
+      "_type"
     ],
     [
       "_expression",
       "match_arm"
     ],
     [
-      "_expression",
+      "_non_block_expression",
       "_enum_item"
     ],
     [
@@ -3615,7 +3628,7 @@
     ],
     [
       "enum_variant",
-      "_expression"
+      "_non_block_expression"
     ],
     [
       "extern_expression"
@@ -3627,15 +3640,11 @@
     [
       "parameter",
       "_type",
-      "_expression"
+      "_non_block_expression"
     ],
     [
       "parameter_group",
       "_type"
-    ],
-    [
-      "_type",
-      "_expression"
     ]
   ],
   "precedences": [],

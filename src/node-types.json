@@ -4740,10 +4740,6 @@
             "named": true
           },
           {
-            "type": "block",
-            "named": true
-          },
-          {
             "type": "break_expression",
             "named": true
           },

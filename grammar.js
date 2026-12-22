@@ -34,17 +34,17 @@ module.exports = grammar({
 
   conflicts: $ => [
     [$.for_expression],
-    [$._pattern, $._expression],
+    [$._pattern, $._non_block_expression],
+    [$._non_block_expression, $._type],
     [$._expression, $.match_arm],
-    [$._expression, $._enum_item],
+    [$._non_block_expression, $._enum_item],
     [$._statement, $._enum_item],
     [$.block, $.enum_expression],
-    [$.enum_variant, $._expression],
+    [$.enum_variant, $._non_block_expression],
     [$.extern_expression],
     [$.parameter, $._type],
-    [$.parameter, $._type, $._expression],
+    [$.parameter, $._type, $._non_block_expression],
     [$.parameter_group, $._type],
-    [$._type, $._expression],
   ],
 
   word: $ => $.identifier,
@@ -112,6 +112,11 @@ module.exports = grammar({
     ),
 
     _expression: $ => choice(
+      $.block,
+      $._non_block_expression,
+    ),
+
+    _non_block_expression: $ => choice(
       $.assignment_expression,
       $.binary_expression,
       $.unary_expression,
@@ -140,7 +145,6 @@ module.exports = grammar({
       $.array_type,
       $.tuple_type,
       $.parenthesized_expression,
-      $.block,
       $.return_expression,
       $.break_expression,
       $.continue_expression,
@@ -438,7 +442,7 @@ module.exports = grammar({
         field('body', $._expression),
       ),
       seq(
-        field('pattern', repeat1(seq($._expression, optional(',')))),
+        field('pattern', repeat1(seq($._non_block_expression, optional(',')))),
         field('body', $.block),
       ),
     ),
