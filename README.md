@@ -1,24 +1,36 @@
 # tree-sitter-abyss
 
-Abyss language grammar for [tree-sitter](https://github.com/tree-sitter/tree-sitter).
+[Tree-sitter](https://github.com/tree-sitter/tree-sitter) grammar for [Abyss](https://github.com/abysslang/abyss).
 
-## Features
+Built to match the current compiler syntax—verified against the entire Abyss compiler, stdlib, tools, and test suite with zero parse errors.
 
-- Full coverage of modern Abyss syntax:
-  - Function declarations and signatures (`name :: fn(...) RetType { ... }`)
-  - Struct definitions, methods, and composite initializers (`.{ ... }`, `Type.{ ... }`)
-  - Enums with explicit backing types and variants (`enum u8 { ok = 0 }`)
-  - Control flow: `if` / `else`, `while`, `for` .. `in`, `match` (including `match val in v`)
-  - Flow control: `ret`, `break`, `cont`
-  - Casts (`expr as Type`), builtins (`@sizeof`, `@is`, `@tag`)
-  - Generic types and functions (`Vec(T)`)
-  - Union types (`i32 | bool`) and pointer types (`&T`, `&&T`, `*T`)
-  - Modules and aliased imports (`import A, B as C from "path"`)
-  - Complete literal support (integers, hex, floats, strings, c-strings, characters, booleans)
-  - Single-line comments (`-- ...`)
-- Queries for syntax highlighting, code folding, indentation, and text objects.
+---
 
-## Helix Configuration
+## Coverage
+
+- Declarations and bindings: `::`, `:=`, `:`, `fn`, `&fn`, `extern` (headers, symbols, WASI imports, structs)
+- Types: structs, nominal tuples `struct(...)`, enums, unions `A | B`, pointers, arrays, slices, generics, signature captures `T: type`, type-level `if` and `match`
+- Expressions: contextual dots (`.member`, `.0.1`), initializers (`.()`, `.{}`, `.[]`), shorthand `.{ x }`, typed literals, destructuring (`:=`, `=`, `for`, `match`), builtins `@name(...)`
+- Metaprogramming: `cmpt` and multi-level splices (`#`, `##`, `#(...)`, `` #`...` ``)
+- Control flow: braced and brace-free `if`/`else`, `while`/`else`, `for`/`in`/`else`, `match` (with binders and brace-free `else`), same-line `ret` and `break`, `cont`
+- Literals and comments: decimal/hex/binary/octal/float, strings, raw strings, C strings, chars, `\u{...}` escapes, booleans, `--` line comments
+- Editor queries: highlights, folds, indents, and text objects under `queries/`
+
+---
+
+## Build and Test
+
+```sh
+tree-sitter generate
+tree-sitter test
+make
+```
+
+`src/scanner.c` handles same-line return types and `ret`/`break` values with zero allocations.
+
+---
+
+## Helix
 
 Add to `~/.config/helix/languages.toml`:
 
@@ -37,8 +49,14 @@ name = "abyss"
 source = { path = "/path/to/tree-sitter-abyss" }
 ```
 
-Build the grammar in Helix:
+Then run:
 
-```bash
+```sh
 hx --grammar build
 ```
+
+---
+
+## License
+
+[MIT](LICENSE)
