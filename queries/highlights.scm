@@ -1,7 +1,5 @@
-; Comments
 (comment) @comment.line
 
-; Keywords - Control
 [
   "if"
   "else"
@@ -18,24 +16,18 @@
 
 [
   "break"
-  "cont"
+  (continue_expression)
   "cmpt"
 ] @keyword.control
 
-; Keywords - Definitions
 "fn" @keyword.function
 
 [
   "struct"
   "enum"
+  "extern"
 ] @keyword.storage.type
 
-[
-  "import"
-  "from"
-] @keyword.control.import
-
-; Keywords - Operators
 [
   "as"
   "and"
@@ -43,31 +35,37 @@
   "not"
 ] @keyword.operator
 
-; Literals
 [
   "true"
   "false"
 ] @constant.builtin.boolean
 
 (number) @constant.numeric
+(tuple_index) @constant.numeric
 (string) @string
 (c_string) @string
+(raw_string) @string
 (char) @constant.character
 
-; Builtins & Special
 "@" @special
+(splice_level) @special
+
 (builtin_expression
   name: (identifier) @function.builtin)
 
-"Self" @type.builtin
-"self" @variable.builtin
+((identifier) @type.builtin
+ (#match? @type.builtin "^(Self|type|unit|bool|i8|i16|i32|i64|i128|u8|u16|u32|u64|u128|f32|f64)$"))
 
-(primitive_type) @type.builtin
+((identifier) @variable.builtin
+ (#eq? @variable.builtin "self"))
 
-; Functions
 (binding_declaration
   name: (identifier) @function
   value: (function_expression))
+
+(binding_declaration
+  name: (identifier) @function
+  value: (extern_expression))
 
 (call_expression
   function: (identifier) @function.call)
@@ -76,7 +74,10 @@
   function: (field_expression
     field: (identifier) @function.method))
 
-; Types
+(call_expression
+  function: (contextual_member
+    field: (identifier) @function.method))
+
 (generic_type
   name: (identifier) @type)
 
@@ -86,10 +87,17 @@
 (variable_declaration
   type: (identifier) @type)
 
+(type_pattern
+  name: (identifier) @type
+  type: (identifier) @type)
+
 (function_expression
   return_type: (identifier) @type)
 
 (function_type
+  return_type: (identifier) @type)
+
+(extern_expression
   return_type: (identifier) @type)
 
 (pointer_type
@@ -98,33 +106,38 @@
 (array_type
   element_type: (identifier) @type)
 
+(union_type
+  left: (identifier) @type)
+
+(union_type
+  right: (identifier) @type)
+
 (cast_expression
   type: (identifier) @type)
 
 (enum_expression
   backing_type: (identifier) @type)
 
-(typed_struct_initializer
+(typed_literal
   type: (identifier) @type)
 
-; Types bound to struct or enum
 (binding_declaration
   name: (identifier) @type
-  value: [(struct_expression) (enum_expression)])
+  value: [(struct_expression) (nominal_tuple) (enum_expression)])
 
-; PascalCase convention for types
 ((identifier) @type
  (#match? @type "^[A-Z][a-zA-Z0-9_]*$"))
 
-; Enum Variants
 (enum_variant
   name: (identifier) @type.enum.variant)
 
-; Variables and Parameters
 (parameter
   name: (identifier) @variable.parameter)
 
-(for_statement
+(parameter_group
+  name: (identifier) @variable.parameter)
+
+(for_expression
   variables: (identifier) @variable)
 
 (match_expression
@@ -133,11 +146,13 @@
 (variable_declaration
   name: (identifier) @variable)
 
-(import_item
-  name: (identifier) @variable
-  alias: (identifier)? @variable)
+(variable_declaration
+  pattern: (identifier) @variable)
 
 (field_expression
+  field: (identifier) @variable.other.member)
+
+(contextual_member
   field: (identifier) @variable.other.member)
 
 (field_initializer
@@ -146,7 +161,6 @@
 (struct_field
   name: (identifier) @variable.other.member)
 
-; Operators
 [
   "::"
   ":="
@@ -178,11 +192,8 @@
   "<="
   ">"
   ">="
-  "&&"
-  "**"
 ] @operator
 
-; Delimiters & Punctuation
 [
   "("
   ")"
@@ -194,7 +205,6 @@
 
 [
   ","
-  ";"
   ":"
   "."
 ] @punctuation.delimiter
