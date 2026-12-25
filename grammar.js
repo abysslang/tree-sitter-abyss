@@ -96,6 +96,12 @@ module.exports = grammar({
       optional(seq($._same_line_value, field('value', $._expression))),
     )),
 
+    defer_expression: $ => prec.right(PREC.CONTROL, seq(
+      'defer',
+      $._same_line_value,
+      field('value', $._expression),
+    )),
+
     break_expression: $ => prec.right(PREC.CONTROL, seq(
       'break',
       optional(seq($._same_line_value, field('value', $._expression))),
@@ -146,6 +152,7 @@ module.exports = grammar({
       $.tuple_type,
       $.parenthesized_expression,
       $.return_expression,
+      $.defer_expression,
       $.break_expression,
       $.continue_expression,
       $.identifier,

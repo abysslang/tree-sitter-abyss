@@ -15,6 +15,7 @@
 "ret" @keyword.control.return
 
 [
+  "defer"
   "break"
   (continue_expression)
   "cmpt"
