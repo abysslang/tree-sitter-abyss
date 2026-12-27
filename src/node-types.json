@@ -116,10 +116,6 @@
           "named": true
         },
         {
-          "type": "splice_expression",
-          "named": true
-        },
-        {
           "type": "struct_expression",
           "named": true
         },
@@ -271,10 +267,6 @@
           "named": true
         },
         {
-          "type": "splice_expression",
-          "named": true
-        },
-        {
           "type": "struct_expression",
           "named": true
         },
@@ -363,10 +355,6 @@
           },
           {
             "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -497,10 +485,6 @@
           },
           {
             "type": "return_expression",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -653,10 +637,6 @@
           },
           {
             "type": "return_expression",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -852,10 +832,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -1001,10 +977,6 @@
           },
           {
             "type": "return_expression",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -1228,10 +1200,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -1387,10 +1355,6 @@
           },
           {
             "type": "return_expression",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -1567,10 +1531,6 @@
           },
           {
             "type": "return_expression",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -1758,10 +1718,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -1851,10 +1807,6 @@
           },
           {
             "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -1985,10 +1937,6 @@
           },
           {
             "type": "return_expression",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -2149,10 +2097,6 @@
           },
           {
             "type": "return_expression",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -2332,10 +2276,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -2428,10 +2368,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -2460,10 +2396,6 @@
         },
         {
           "type": "enum_variant",
-          "named": true
-        },
-        {
-          "type": "splice_expression",
           "named": true
         }
       ]
@@ -2593,10 +2525,6 @@
           },
           {
             "type": "return_expression",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -2748,10 +2676,6 @@
           "named": true
         },
         {
-          "type": "splice_expression",
-          "named": true
-        },
-        {
           "type": "struct_expression",
           "named": true
         },
@@ -2880,10 +2804,6 @@
           },
           {
             "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -3059,10 +2979,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -3235,10 +3151,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -3387,10 +3299,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -3530,10 +3438,6 @@
           },
           {
             "type": "return_expression",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -3683,10 +3587,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -3829,10 +3729,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -3923,10 +3819,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -4014,10 +3906,6 @@
           },
           {
             "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -4154,10 +4042,6 @@
           },
           {
             "type": "return_expression",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -4303,10 +4187,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -4446,10 +4326,6 @@
           },
           {
             "type": "return_expression",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -4601,10 +4477,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -4744,10 +4616,6 @@
           },
           {
             "type": "return_expression",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -4934,10 +4802,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -5077,10 +4941,6 @@
           },
           {
             "type": "return_expression",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -5258,10 +5118,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -5364,10 +5220,6 @@
           "named": true
         },
         {
-          "type": "splice_expression",
-          "named": true
-        },
-        {
           "type": "struct_expression",
           "named": true
         },
@@ -5454,10 +5306,6 @@
           },
           {
             "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -5548,10 +5396,6 @@
           },
           {
             "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -5710,10 +5554,6 @@
           "named": true
         },
         {
-          "type": "splice_expression",
-          "named": true
-        },
-        {
           "type": "struct_expression",
           "named": true
         },
@@ -5805,10 +5645,6 @@
           "named": true
         },
         {
-          "type": "splice_expression",
-          "named": true
-        },
-        {
           "type": "struct_expression",
           "named": true
         },
@@ -5885,10 +5721,6 @@
           },
           {
             "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -6028,10 +5860,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -6088,196 +5916,6 @@
     }
   },
   {
-    "type": "splice_expression",
-    "named": true,
-    "fields": {
-      "body": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "array_initializer",
-            "named": true
-          },
-          {
-            "type": "array_type",
-            "named": true
-          },
-          {
-            "type": "assignment_expression",
-            "named": true
-          },
-          {
-            "type": "binary_expression",
-            "named": true
-          },
-          {
-            "type": "block",
-            "named": true
-          },
-          {
-            "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
-            "type": "call_expression",
-            "named": true
-          },
-          {
-            "type": "cast_expression",
-            "named": true
-          },
-          {
-            "type": "comptime_expression",
-            "named": true
-          },
-          {
-            "type": "contextual_member",
-            "named": true
-          },
-          {
-            "type": "continue_expression",
-            "named": true
-          },
-          {
-            "type": "defer_expression",
-            "named": true
-          },
-          {
-            "type": "enum_expression",
-            "named": true
-          },
-          {
-            "type": "extern_expression",
-            "named": true
-          },
-          {
-            "type": "field_expression",
-            "named": true
-          },
-          {
-            "type": "for_expression",
-            "named": true
-          },
-          {
-            "type": "function_expression",
-            "named": true
-          },
-          {
-            "type": "function_type",
-            "named": true
-          },
-          {
-            "type": "generic_type",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "if_expression",
-            "named": true
-          },
-          {
-            "type": "index_expression",
-            "named": true
-          },
-          {
-            "type": "literal",
-            "named": true
-          },
-          {
-            "type": "match_expression",
-            "named": true
-          },
-          {
-            "type": "nominal_tuple",
-            "named": true
-          },
-          {
-            "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "parenthesized_type",
-            "named": true
-          },
-          {
-            "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "raw_string",
-            "named": true
-          },
-          {
-            "type": "return_expression",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "struct_expression",
-            "named": true
-          },
-          {
-            "type": "struct_initializer",
-            "named": true
-          },
-          {
-            "type": "tuple_initializer",
-            "named": true
-          },
-          {
-            "type": "tuple_type",
-            "named": true
-          },
-          {
-            "type": "type_pattern",
-            "named": true
-          },
-          {
-            "type": "typed_literal",
-            "named": true
-          },
-          {
-            "type": "unary_expression",
-            "named": true
-          },
-          {
-            "type": "union_type",
-            "named": true
-          },
-          {
-            "type": "while_expression",
-            "named": true
-          }
-        ]
-      },
-      "level": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "splice_level",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "struct_expression",
     "named": true,
     "fields": {},
@@ -6287,10 +5925,6 @@
       "types": [
         {
           "type": "binding_declaration",
-          "named": true
-        },
-        {
-          "type": "splice_expression",
           "named": true
         },
         {
@@ -6368,10 +6002,6 @@
           },
           {
             "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -6512,10 +6142,6 @@
         },
         {
           "type": "return_expression",
-          "named": true
-        },
-        {
-          "type": "splice_expression",
           "named": true
         },
         {
@@ -6666,10 +6292,6 @@
           "named": true
         },
         {
-          "type": "splice_expression",
-          "named": true
-        },
-        {
           "type": "struct_expression",
           "named": true
         },
@@ -6761,10 +6383,6 @@
           "named": true
         },
         {
-          "type": "splice_expression",
-          "named": true
-        },
-        {
           "type": "struct_expression",
           "named": true
         },
@@ -6851,10 +6469,6 @@
           },
           {
             "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -7018,10 +6632,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -7113,10 +6723,6 @@
           },
           {
             "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -7256,10 +6862,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -7378,10 +6980,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -7453,10 +7051,6 @@
           },
           {
             "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -7573,10 +7167,6 @@
           },
           {
             "type": "pointer_type",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -7707,10 +7297,6 @@
           },
           {
             "type": "return_expression",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -7862,10 +7448,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -8008,10 +7590,6 @@
             "named": true
           },
           {
-            "type": "splice_expression",
-            "named": true
-          },
-          {
             "type": "struct_expression",
             "named": true
           },
@@ -8151,10 +7729,6 @@
           },
           {
             "type": "return_expression",
-            "named": true
-          },
-          {
-            "type": "splice_expression",
             "named": true
           },
           {
@@ -8425,10 +7999,6 @@
   {
     "type": "ret",
     "named": false
-  },
-  {
-    "type": "splice_level",
-    "named": true
   },
   {
     "type": "string",

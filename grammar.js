@@ -37,7 +37,6 @@ module.exports = grammar({
     [$._pattern, $._non_block_expression],
     [$._non_block_expression, $._type],
     [$._expression, $.match_arm],
-    [$._non_block_expression, $._enum_item],
     [$._statement, $._enum_item],
     [$.block, $.enum_expression],
     [$.enum_variant, $._non_block_expression],
@@ -147,7 +146,6 @@ module.exports = grammar({
       $.for_expression,
       $.match_expression,
       $.comptime_expression,
-      $.splice_expression,
       $.array_type,
       $.tuple_type,
       $.parenthesized_expression,
@@ -359,7 +357,6 @@ module.exports = grammar({
     ),
 
     _struct_item: $ => choice(
-      $.splice_expression,
       $.binding_declaration,
       $.struct_field,
     ),
@@ -386,7 +383,6 @@ module.exports = grammar({
     ),
 
     _enum_item: $ => choice(
-      $.splice_expression,
       $.binding_declaration,
       $.enum_variant,
     ),
@@ -418,6 +414,7 @@ module.exports = grammar({
 
     for_expression: $ => prec.right(PREC.CONTROL, seq(
       'for',
+      optional('cmpt'),
       field('variables', repeat1(seq($._pattern, optional(',')))),
       'in',
       field('iterators', repeat1(seq($._expression, optional(',')))),
@@ -459,11 +456,6 @@ module.exports = grammar({
       field('body', $._expression),
     )),
 
-    splice_expression: $ => prec.right(PREC.UNARY, seq(
-      field('level', $.splice_level),
-      field('body', $._expression),
-    )),
-
     _type: $ => choice(
       $.union_type,
       $.pointer_type,
@@ -477,7 +469,6 @@ module.exports = grammar({
       $.generic_type,
       $.field_expression,
       alias($.type_comptime_expression, $.comptime_expression),
-      alias($.type_splice_expression, $.splice_expression),
       $.if_expression,
       $.match_expression,
       $.type_pattern,
@@ -489,13 +480,6 @@ module.exports = grammar({
       'cmpt',
       field('body', $._type),
     )),
-
-    type_splice_expression: $ => prec.right(PREC.UNARY, seq(
-      field('level', $.splice_level),
-      field('body', choice($.string, $.raw_string, $.parenthesized_expression, $._type)),
-    )),
-
-    splice_level: _ => token(repeat1('#')),
 
     union_type: $ => prec.left(PREC.BIT_OR, seq(
       field('left', $._type),

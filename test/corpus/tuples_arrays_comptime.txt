@@ -21,10 +21,7 @@ choose :: fn(comptime_flag bool) if comptime_flag i32 else bool {
 main :: fn() {
     raw := `multiline
 string`
-    m1 := #"10 + 20"
-    m2 := #`macro code`
-    m3 := #(1 + 2)
-    m4 := ##gen_expr()
+    for cmpt i in 3 { print(i) }
 
     arr := .[1, 2, 3]
     fixed: [3]i32 = .[10, 20, 30]
@@ -33,7 +30,7 @@ string`
 
     refs := [2]&i32.[ &a, &b ]
     varied := [2]i32 | bool.[ true, 23 ]
-    spliced := [1]#"Mode".[ .hot ]
+    explicit := [1]Mode.[ .hot ]
     computed := [1]cmpt Mode.[ .cold ]
 
     tup := .(1, 2.5, "hi")
@@ -142,35 +139,17 @@ string`
           (identifier)
           (literal
             (raw_string)))
-        (variable_declaration
-          (identifier)
-          (splice_expression
-            (splice_level)
+        (expression_statement
+          (for_expression
+            (identifier)
             (literal
-              (string))))
-        (variable_declaration
-          (identifier)
-          (splice_expression
-            (splice_level)
-            (literal
-              (raw_string))))
-        (variable_declaration
-          (identifier)
-          (splice_expression
-            (splice_level)
-            (parenthesized_expression
-              (binary_expression
-                (literal
-                  (number))
-                (literal
-                  (number))))))
-        (variable_declaration
-          (identifier)
-          (splice_expression
-            (splice_level)
-            (call_expression
-              (identifier)
-              (argument_list))))
+              (number))
+            (block
+              (expression_statement
+                (call_expression
+                  (identifier)
+                  (argument_list
+                    (identifier)))))))
         (variable_declaration
           (identifier)
           (array_initializer
@@ -235,9 +214,7 @@ string`
             (array_type
               (literal
                 (number))
-              (splice_expression
-                (splice_level)
-                (string)))
+              (identifier))
             (contextual_member
               (identifier))))
         (variable_declaration
@@ -380,10 +357,10 @@ check :: fn(first, second i32) {
             (identifier)))))))
 
 ==================
-Comptime type splice in signature
+Inferred generic result
 ==================
 
-iter :: fn(source &T: type) #`@typeof(#iter_expr)` { #iter_expr }
+iter :: fn(source &T: type) _ { source.iter() }
 
 ---
 
@@ -398,11 +375,11 @@ iter :: fn(source &T: type) #`@typeof(#iter_expr)` { #iter_expr }
             (type_pattern
               (identifier)
               (identifier)))))
-      (splice_expression
-        (splice_level)
-        (raw_string))
+      (identifier)
       (block
         (expression_statement
-          (splice_expression
-            (splice_level)
-            (identifier)))))))
+          (call_expression
+            (field_expression
+              (identifier)
+              (identifier))
+            (argument_list)))))))

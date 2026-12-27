@@ -467,10 +467,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "splice_expression"
-        },
-        {
-          "type": "SYMBOL",
           "name": "array_type"
         },
         {
@@ -2310,10 +2306,6 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "splice_expression"
-        },
-        {
-          "type": "SYMBOL",
           "name": "binding_declaration"
         },
         {
@@ -2464,10 +2456,6 @@
     "_enum_item": {
       "type": "CHOICE",
       "members": [
-        {
-          "type": "SYMBOL",
-          "name": "splice_expression"
-        },
         {
           "type": "SYMBOL",
           "name": "binding_declaration"
@@ -2633,6 +2621,18 @@
           {
             "type": "STRING",
             "value": "for"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "cmpt"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
           },
           {
             "type": "FIELD",
@@ -2893,31 +2893,6 @@
         ]
       }
     },
-    "splice_expression": {
-      "type": "PREC_RIGHT",
-      "value": 15,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "level",
-            "content": {
-              "type": "SYMBOL",
-              "name": "splice_level"
-            }
-          },
-          {
-            "type": "FIELD",
-            "name": "body",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_expression"
-            }
-          }
-        ]
-      }
-    },
     "_type": {
       "type": "CHOICE",
       "members": [
@@ -2975,15 +2950,6 @@
           "value": "comptime_expression"
         },
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "type_splice_expression"
-          },
-          "named": true,
-          "value": "splice_expression"
-        },
-        {
           "type": "SYMBOL",
           "name": "if_expression"
         },
@@ -3024,58 +2990,6 @@
             }
           }
         ]
-      }
-    },
-    "type_splice_expression": {
-      "type": "PREC_RIGHT",
-      "value": 15,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "level",
-            "content": {
-              "type": "SYMBOL",
-              "name": "splice_level"
-            }
-          },
-          {
-            "type": "FIELD",
-            "name": "body",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "string"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "raw_string"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "parenthesized_expression"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "_type"
-                }
-              ]
-            }
-          }
-        ]
-      }
-    },
-    "splice_level": {
-      "type": "TOKEN",
-      "content": {
-        "type": "REPEAT1",
-        "content": {
-          "type": "STRING",
-          "value": "#"
-        }
       }
     },
     "union_type": {
@@ -3642,10 +3556,6 @@
     [
       "_expression",
       "match_arm"
-    ],
-    [
-      "_non_block_expression",
-      "_enum_item"
     ],
     [
       "_statement",
