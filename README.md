@@ -10,8 +10,8 @@ Built to match the current compiler syntax—verified against the entire Abyss c
 
 - Declarations and bindings: `::`, `:=`, `:`, `fn`, `&fn`, `extern` (headers, symbols, WASI imports, structs)
 - Types: structs, nominal tuples `struct(...)`, enums, unions `A | B`, pointers, arrays, slices, generics, signature captures `T: type`, type-level `if` and `match`
-- Expressions: contextual dots (`.member`, `.0.1`), initializers (`.()`, `.{}`, `.[]`), shorthand `.{ x }`, typed literals, destructuring (`:=`, `=`, `for`, `match`), builtins `@name(...)`
-- Compile-time expressions, typed `for cmpt` loops and inferred generic results
+- Expressions: contextual dots (`.member`, `.0.1`), initializers (`.()`, `.{}`, `.[]`), shorthand `.{ x }`, typed literals, destructuring (`:=`, `=`, `for`, `match`), ordinary calls such as `import("std")` and `info(T).size`
+- Compile-time expressions, typed `for cmpt` loops over counts and struct or tuple fields and inferred generic results
 - Control flow: braced and brace-free `if`/`else`, `while`/`else`, `for`/`in`/`else`, `match` (with binders and brace-free `else`), same-line `ret` and `break`, `cont`
 - Literals and comments: decimal/hex/binary/octal/float, strings, raw strings, C strings, chars, `\u{...}` escapes, booleans, `--` line comments
 - Editor queries: highlights, folds, indents, and text objects under `queries/`

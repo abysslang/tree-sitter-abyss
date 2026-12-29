@@ -32,10 +32,6 @@
           "named": true
         },
         {
-          "type": "builtin_expression",
-          "named": true
-        },
-        {
           "type": "call_expression",
           "named": true
         },
@@ -183,10 +179,6 @@
           "named": true
         },
         {
-          "type": "builtin_expression",
-          "named": true
-        },
-        {
           "type": "call_expression",
           "named": true
         },
@@ -310,10 +302,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "comptime_expression",
             "named": true
           },
@@ -339,6 +327,10 @@
           },
           {
             "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -401,10 +393,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -553,10 +541,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -748,10 +732,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "call_expression",
             "named": true
           },
@@ -893,10 +873,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -1116,10 +1092,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "call_expression",
             "named": true
           },
@@ -1271,10 +1243,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -1450,10 +1418,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "call_expression",
             "named": true
           },
@@ -1566,32 +1530,6 @@
     }
   },
   {
-    "type": "builtin_expression",
-    "named": true,
-    "fields": {
-      "arguments": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "argument_list",
-            "named": true
-          }
-        ]
-      },
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "call_expression",
     "named": true,
     "fields": {
@@ -1631,10 +1569,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -1762,10 +1696,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "comptime_expression",
             "named": true
           },
@@ -1791,6 +1721,10 @@
           },
           {
             "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -1853,10 +1787,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -2001,10 +1931,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -2192,10 +2118,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "call_expression",
             "named": true
           },
@@ -2320,10 +2242,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "comptime_expression",
             "named": true
           },
@@ -2349,6 +2267,10 @@
           },
           {
             "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -2441,10 +2363,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -2589,10 +2507,6 @@
         },
         {
           "type": "break_expression",
-          "named": true
-        },
-        {
-          "type": "builtin_expression",
           "named": true
         },
         {
@@ -2759,10 +2673,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "comptime_expression",
             "named": true
           },
@@ -2788,6 +2698,10 @@
           },
           {
             "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -2892,10 +2806,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -3067,10 +2977,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "call_expression",
             "named": true
           },
@@ -3215,10 +3121,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "call_expression",
             "named": true
           },
@@ -3354,10 +3256,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -3500,10 +3398,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -3681,10 +3575,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "comptime_expression",
             "named": true
           },
@@ -3710,6 +3600,10 @@
           },
           {
             "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -3771,10 +3665,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "comptime_expression",
             "named": true
           },
@@ -3800,6 +3690,10 @@
           },
           {
             "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -3861,10 +3755,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "comptime_expression",
             "named": true
           },
@@ -3890,6 +3780,10 @@
           },
           {
             "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -3958,10 +3852,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -4103,10 +3993,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "call_expression",
             "named": true
           },
@@ -4242,10 +4128,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -4393,10 +4275,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "call_expression",
             "named": true
           },
@@ -4532,10 +4410,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -4718,10 +4592,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "call_expression",
             "named": true
           },
@@ -4857,10 +4727,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -5034,10 +4900,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "call_expression",
             "named": true
           },
@@ -5172,10 +5034,6 @@
           "named": true
         },
         {
-          "type": "builtin_expression",
-          "named": true
-        },
-        {
           "type": "comptime_expression",
           "named": true
         },
@@ -5201,6 +5059,10 @@
         },
         {
           "type": "if_expression",
+          "named": true
+        },
+        {
+          "type": "index_expression",
           "named": true
         },
         {
@@ -5261,10 +5123,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "comptime_expression",
             "named": true
           },
@@ -5290,6 +5148,10 @@
           },
           {
             "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -5351,10 +5213,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "comptime_expression",
             "named": true
           },
@@ -5380,6 +5238,10 @@
           },
           {
             "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -5467,10 +5329,6 @@
         },
         {
           "type": "break_expression",
-          "named": true
-        },
-        {
-          "type": "builtin_expression",
           "named": true
         },
         {
@@ -5597,10 +5455,6 @@
           "named": true
         },
         {
-          "type": "builtin_expression",
-          "named": true
-        },
-        {
           "type": "comptime_expression",
           "named": true
         },
@@ -5626,6 +5480,10 @@
         },
         {
           "type": "if_expression",
+          "named": true
+        },
+        {
+          "type": "index_expression",
           "named": true
         },
         {
@@ -5676,10 +5534,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "comptime_expression",
             "named": true
           },
@@ -5705,6 +5559,10 @@
           },
           {
             "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -5773,10 +5631,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -5957,10 +5811,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "comptime_expression",
             "named": true
           },
@@ -5986,6 +5836,10 @@
           },
           {
             "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -6054,10 +5908,6 @@
         },
         {
           "type": "break_expression",
-          "named": true
-        },
-        {
-          "type": "builtin_expression",
           "named": true
         },
         {
@@ -6208,10 +6058,6 @@
           "named": true
         },
         {
-          "type": "builtin_expression",
-          "named": true
-        },
-        {
           "type": "call_expression",
           "named": true
         },
@@ -6335,10 +6181,6 @@
           "named": true
         },
         {
-          "type": "builtin_expression",
-          "named": true
-        },
-        {
           "type": "comptime_expression",
           "named": true
         },
@@ -6364,6 +6206,10 @@
         },
         {
           "type": "if_expression",
+          "named": true
+        },
+        {
+          "type": "index_expression",
           "named": true
         },
         {
@@ -6424,10 +6270,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "comptime_expression",
             "named": true
           },
@@ -6453,6 +6295,10 @@
           },
           {
             "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -6541,10 +6387,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -6678,10 +6520,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "comptime_expression",
             "named": true
           },
@@ -6707,6 +6545,10 @@
           },
           {
             "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -6775,10 +6617,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -6932,10 +6770,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "comptime_expression",
             "named": true
           },
@@ -6961,6 +6795,10 @@
           },
           {
             "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -7006,10 +6844,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "comptime_expression",
             "named": true
           },
@@ -7035,6 +6869,10 @@
           },
           {
             "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -7122,10 +6960,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "comptime_expression",
             "named": true
           },
@@ -7151,6 +6985,10 @@
           },
           {
             "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "index_expression",
             "named": true
           },
           {
@@ -7213,10 +7051,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -7364,10 +7198,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "call_expression",
             "named": true
           },
@@ -7506,10 +7336,6 @@
             "named": true
           },
           {
-            "type": "builtin_expression",
-            "named": true
-          },
-          {
             "type": "call_expression",
             "named": true
           },
@@ -7645,10 +7471,6 @@
           },
           {
             "type": "break_expression",
-            "named": true
-          },
-          {
-            "type": "builtin_expression",
             "named": true
           },
           {
@@ -7881,10 +7703,6 @@
   },
   {
     "type": ">>=",
-    "named": false
-  },
-  {
-    "type": "@",
     "named": false
   },
   {

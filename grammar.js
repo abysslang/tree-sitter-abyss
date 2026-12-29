@@ -127,7 +127,6 @@ module.exports = grammar({
       $.unary_expression,
       $.cast_expression,
       $.call_expression,
-      $.builtin_expression,
       $.index_expression,
       $.field_expression,
       $.contextual_member,
@@ -206,12 +205,6 @@ module.exports = grammar({
 
     call_expression: $ => prec.left(PREC.CALL, seq(
       field('function', $._expression),
-      field('arguments', $.argument_list),
-    )),
-
-    builtin_expression: $ => prec.left(PREC.CALL, seq(
-      '@',
-      field('name', $.identifier),
       field('arguments', $.argument_list),
     )),
 
@@ -465,8 +458,8 @@ module.exports = grammar({
       $.struct_expression,
       $.nominal_tuple,
       $.enum_expression,
-      $.builtin_expression,
       $.generic_type,
+      $.index_expression,
       $.field_expression,
       alias($.type_comptime_expression, $.comptime_expression),
       $.if_expression,

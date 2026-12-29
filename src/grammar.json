@@ -391,10 +391,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "builtin_expression"
-        },
-        {
-          "type": "SYMBOL",
           "name": "index_expression"
         },
         {
@@ -1267,35 +1263,6 @@
             "content": {
               "type": "SYMBOL",
               "name": "_expression"
-            }
-          },
-          {
-            "type": "FIELD",
-            "name": "arguments",
-            "content": {
-              "type": "SYMBOL",
-              "name": "argument_list"
-            }
-          }
-        ]
-      }
-    },
-    "builtin_expression": {
-      "type": "PREC_LEFT",
-      "value": 16,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "STRING",
-            "value": "@"
-          },
-          {
-            "type": "FIELD",
-            "name": "name",
-            "content": {
-              "type": "SYMBOL",
-              "name": "identifier"
             }
           },
           {
@@ -2930,11 +2897,11 @@
         },
         {
           "type": "SYMBOL",
-          "name": "builtin_expression"
+          "name": "generic_type"
         },
         {
           "type": "SYMBOL",
-          "name": "generic_type"
+          "name": "index_expression"
         },
         {
           "type": "SYMBOL",

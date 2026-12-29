@@ -2,8 +2,8 @@
 Core syntax
 ==================
 
-Vec :: @import("std/collections/vec").Vec
-arena :: @import("std/memory")
+Vec :: import("std").Vec
+arena :: import("std").allocator
 
 Point :: struct {
     x, y i32
@@ -43,7 +43,11 @@ main :: fn() {
         else val = 20
     }
 
-    s := @sizeof(u32)
+    s := info(u32).size
+    for cmpt .(name, ty) in Point {
+        item: ty = p[name]
+        copy: Point[name] = item
+    }
     lit := c"abyss\n"
     uni := "\u{1f30a}"
     hex := 0xff_00
@@ -59,7 +63,7 @@ main :: fn() {
   (binding_declaration
     (identifier)
     (field_expression
-      (builtin_expression
+      (call_expression
         (identifier)
         (argument_list
           (literal
@@ -67,11 +71,13 @@ main :: fn() {
       (identifier)))
   (binding_declaration
     (identifier)
-    (builtin_expression
-      (identifier)
-      (argument_list
-        (literal
-          (string)))))
+    (field_expression
+      (call_expression
+        (identifier)
+        (argument_list
+          (literal
+            (string))))
+      (identifier)))
   (binding_declaration
     (identifier)
     (struct_expression
@@ -211,10 +217,31 @@ main :: fn() {
                   (number))))))
         (variable_declaration
           (identifier)
-          (builtin_expression
+          (field_expression
+            (call_expression
+              (identifier)
+              (argument_list
+                (identifier)))
+            (identifier)))
+        (expression_statement
+          (for_expression
+            (tuple_initializer
+              (identifier)
+              (identifier))
             (identifier)
-            (argument_list
-              (identifier))))
+            (block
+              (variable_declaration
+                (identifier)
+                (identifier)
+                (index_expression
+                  (identifier)
+                  (identifier)))
+              (variable_declaration
+                (identifier)
+                (index_expression
+                  (identifier)
+                  (identifier))
+                (identifier)))))
         (variable_declaration
           (identifier)
           (literal
