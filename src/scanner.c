@@ -20,7 +20,7 @@ void tree_sitter_abyss_external_scanner_deserialize(void *payload, const char *b
 
 static bool is_type_start(int32_t c) {
   return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_' ||
-         c == '(' || c == '&' || c == '*' || c == '[' || c == '@' || c == '#';
+         c == '(' || c == '&' || c == '*' || c == '[';
 }
 
 bool tree_sitter_abyss_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
